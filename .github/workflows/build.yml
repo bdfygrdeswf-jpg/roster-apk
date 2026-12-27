@@ -27,7 +27,11 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.33
 
-      - name: Install SDK packages
+      # Первый запуск buildozer: скачивает SDK/NDK, но падает на aidl — это нормально
+      - name: Bootstrap SDK (may fail)
+        run: buildozer android debug || true
+
+      - name: Install SDK packages manually
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$HOME/.android"
